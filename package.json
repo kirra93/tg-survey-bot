@@ -1,0 +1,42 @@
+{
+    "name": "ai_tg_bot",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "dist/main.js",
+    "scripts": {
+        "start": "node dist/main.js",
+        "build": "npx tsc",
+        "dev": "npx tsx watch src/main.ts",
+        "typecheck": "npx tsc --noEmit",
+        "lint": "eslint src tests --ext .ts",
+        "lint:fix": "eslint src tests --ext .ts --fix",
+        "format": "prettier --write src tests",
+        "test": "jest",
+        "test:watch": "jest --watch"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "devDependencies": {
+        "@eslint/js": "^9.39.1",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^24.10.1",
+        "@typescript-eslint/eslint-plugin": "^8.49.0",
+        "@typescript-eslint/parser": "^8.49.0",
+        "eslint": "^9.39.1",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.4",
+        "jest": "^30.2.0",
+        "prettier": "^3.7.4",
+        "ts-jest": "^29.4.6",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.49.0"
+    },
+    "dependencies": {
+        "axios": "^1.13.2",
+        "chrono-node": "^2.9.0",
+        "dotenv": "^17.2.3",
+        "grammy": "^1.38.4"
+    }
+}

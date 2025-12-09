@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+//  "compilerOptions": {
+//    "target": "ES2022",
+//    "module": "NodeNext",
+//    "moduleResolution": "Node", // Используем "Node" для совместимости с tsx/esbuild
+//    "lib": ["ES2022"],
+//    // Отключаем генерацию файлов, так как ts-node делает это в памяти
+//    "noEmit": true
+//  }
+}
