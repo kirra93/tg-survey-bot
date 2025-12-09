@@ -1,12 +1,12 @@
 import { ExtractorResult } from "../extractor/types"
 import { IStep, StepResult, IFlowEngine } from "./types"
-import { SessionData } from "../session/types"
+import {SessionData} from "../session/types"
 
 /**
  * Simple flow implementation. Need to be extended in future.
  */
-export class FlowEngine implements IFlowEngine {
-  private steps: Map<string, IStep>
+export class FlowEngine {
+  private steps: Record<string, IStep>
 
   constructor(steps: IStep[]) {
     this.steps = new Map()

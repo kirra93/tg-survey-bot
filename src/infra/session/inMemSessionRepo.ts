@@ -1,21 +1,26 @@
 import {ISessionStore, SessionData} from "../../domain/session/types";
 
 export class InMemSessionRepo implements ISessionStore {
-    private sessions: Map<string, SessionData>
+    private store: Map<string, SessionData>
 
     constructor() {
-        this.sessions = new Map<string, SessionData>()
+        this.store = new Map<string, SessionData>()
     }
 
-    async get(id: string): Promise<SessionData | null> {
-        return this.sessions.get(id) ?? null
+    async get(id: string): Promise<SessionData> {
+        if (!this.store.has(id)) {
+            const session = {currentStep: '', data: {}};
+            this.store.set(id, session);
+            return session;
+        }
+        return this.store.get(id)!;
     }
 
     async save(id: string, session: SessionData): Promise<void> {
-        this.sessions.set(id, session)
+        this.store.set(id, session)
     }
 
-    async clear(id: string): Promise<void> {
-        this.sessions.delete(id)
+    async remove(id: string): Promise<void> {
+        this.store.delete(id)
     }
 }

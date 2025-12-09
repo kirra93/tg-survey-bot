@@ -1,8 +1,11 @@
 import { Bot } from "grammy"
-import { HandleMessage } from "../app/handleMessage"
+import { createApp } from "../../app"
+import {appConfig} from "../../config/config";
 
-export function createTelegramAdapter(tgBotToken: string, handleMessage: HandleMessage) {
-  const bot = new Bot(tgBotToken)
+export function createTelegramAdapter() {
+  const app = createApp();
+
+  const bot = new Bot(appConfig.tgBotToken)
 
   bot.command("start", async (ctx) => {
     if (!ctx.from) {
@@ -10,7 +13,7 @@ export function createTelegramAdapter(tgBotToken: string, handleMessage: HandleM
     }
 
     try {
-      await handleMessage.resetSession(String(ctx.from.id))
+      await app.sessionRepo.remove(String(ctx.from.id))
       await ctx.reply("Добро пожаловать. Запущен и работает!")
     } catch (error) {
       console.error("Error resetting session:", error)
@@ -24,7 +27,7 @@ export function createTelegramAdapter(tgBotToken: string, handleMessage: HandleM
     }
 
     try {
-      const reply = await handleMessage.execute({
+      const reply = await app.handleMessage.execute({
         userId: String(ctx.from.id),
         text: ctx.message.text,
       })

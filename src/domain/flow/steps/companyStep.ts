@@ -1,7 +1,7 @@
 import { IStep, StepResult } from "../types"
-import { SessionData } from "../../session/types"
 import { ExtractorResult } from "../../extractor/types"
 import { STEP_NAMES } from "../stepsEnum"
+import {SessionData} from "../../session/types";
 
 export const companyStep: IStep = {
   name: STEP_NAMES.COMPANY,

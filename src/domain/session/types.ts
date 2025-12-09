@@ -1,12 +1,10 @@
-import { ExtractedData } from "../extractor/types"
-
 export type SessionData = {
   currentStep: string
-  data: Map<string, ExtractedData>
+  data: Record<string, any>
 }
 
 export interface ISessionStore {
-  get(id: string): Promise<SessionData | null>
+  get(id: string): Promise<SessionData>
   save(id: string, session: SessionData): Promise<void>
-  clear(id: string): Promise<void>
+  remove(id: string): Promise<void>
 }
