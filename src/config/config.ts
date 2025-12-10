@@ -24,5 +24,8 @@ export const appConfig: IAppConfig = {
   tgBotToken: getRequiredEnv("BOT_TOKEN"),
   openAIApiKey: getRequiredEnv("OPENAI_API_KEY"),
   openAIModel: getOptionalEnv("OPENAI_MODEL", "openai/gpt-4o-mini"),
-  openRouterApiUrl: getOptionalEnv("OPENROUTER_API_URL", "https://openrouter.ai/api/v1/chat/completions"),
+  openRouterApiUrl: getOptionalEnv(
+    "OPENROUTER_API_URL",
+    "https://openrouter.ai/api/v1/chat/completions"
+  ),
 }

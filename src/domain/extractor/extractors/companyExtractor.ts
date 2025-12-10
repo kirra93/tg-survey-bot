@@ -22,7 +22,10 @@ export class CompanyExtractor implements IExtractor {
     for (const pattern of patterns) {
       const match = text.match(pattern)
       if (match && match[1]) {
-        const data = match[1].trim().replace(/^[—–-]/, "").trim()
+        const data = match[1]
+          .trim()
+          .replace(/^[—–-]/, "")
+          .trim()
         if (data) {
           return [{ key: this.key, data, confidence: 0.9 }]
         }
@@ -61,4 +64,3 @@ export class CompanyExtractor implements IExtractor {
       .trim()
   }
 }
-

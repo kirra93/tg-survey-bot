@@ -1,5 +1,5 @@
 export type SessionData = {
-  currentStep: string
+  currentStep?: string
   data: Record<string, any>
 }
 

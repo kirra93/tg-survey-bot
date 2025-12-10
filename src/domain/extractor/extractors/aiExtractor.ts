@@ -2,6 +2,7 @@ import { IExtractor, ExtractorResult } from "../types"
 import axios, { AxiosError } from "axios"
 
 /**
+ * Сгенерила нейронка :)
  * AIExtractor – извлекает имена, дату рождения, компанию и т.п.
  * Можно легко расширять (описано в prompt).
  */
@@ -56,6 +57,8 @@ export class AIExtractor implements IExtractor {
       )
 
       const raw = response.data?.choices?.[0]?.message?.content
+
+      // console.log(raw)
 
       if (!raw) {
         console.warn("AI Extractor: Empty response from API")

@@ -4,4 +4,4 @@ export const STEP_NAMES = {
   COMPANY: "company",
 } as const
 
-export type StepName = typeof STEP_NAMES[keyof typeof STEP_NAMES]
+export type StepName = (typeof STEP_NAMES)[keyof typeof STEP_NAMES]

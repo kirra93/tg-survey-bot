@@ -1,6 +1,6 @@
-import { IFlowEngine } from "../domain/flow/types"
+import { IFlowEngine } from "../domain/flow"
 import { ISessionStore } from "../domain/session/types"
-import { IExtractDataProcessor, ExtractorResult } from "../domain/extractor/types"
+import { IExtractDataProcessor } from "../domain/extractor/types"
 import { STEP_NAMES } from "../domain/flow/stepsEnum"
 
 const DEFAULT_STEP = STEP_NAMES.NAME
@@ -24,25 +24,37 @@ export class HandleMessage {
       // 1. получить сессию
       let session = await this.sessionRepo.get(userId) || { currentStep: DEFAULT_STEP, data: new Map() }
 
-      // 2. извлечь данные (локальные + AI)
-      const extracted = await this.extractorProcessor.extract(text);
+      // 2. извлечь данные
+      const extracted = await this.extractorProcessor.extract(text)
+
+      console.log("extracted", extracted)
 
       // 3. обновить данные
       for (const item of extracted) {
-        session.data.set(item.key, item.data)
+        session.data[item.key] = item
       }
-      await this.sessionRepo.save(userId, session);
+
+      console.log("session", session)
 
       // 4. FlowEngine → определяет nextStep и reply
-      const result = await this.flowEngine.nextStep(session, extracted);
+      const transition = await this.flowEngine.nextStep({
+        session,
+        extracted,
+        text
+      })
 
-      // 5. обновить шаг
-      if (result.nextStep) {
-        session.currentStep = result.nextStep;
+      console.log("transition", transition)
+
+      // 5. Сохранить сессию
+      await this.sessionRepo.save(userId, session)
+
+      // 6. обновить шаг
+      if (transition.nextStep) {
+        session.currentStep = transition.nextStep
       }
 
-      // 6. вернуть ответ пользователю
-      return result.reply;
+      // 7. вернуть ответ пользователю
+      return transition.reply || null
     } catch (error) {
       console.error("Error handling message:", error)
       return "Произошла ошибка при обработке сообщения. Попробуйте еще раз."

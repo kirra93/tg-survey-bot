@@ -1,32 +1,30 @@
-import { ExtractorResult } from "../extractor/types"
-import { IStep, StepResult, IFlowEngine } from "./types"
-import {SessionData} from "../session/types"
+import {FlowDefinition, IFlowEngine, StepContext, StepDefinition, Transition} from "./types"
 
 /**
- * Simple flow implementation. Need to be extended in future.
+ * Движок для выполнения флоу сценариев
  */
-export class FlowEngine {
-  private steps: Record<string, IStep>
-
-  constructor(steps: IStep[]) {
-    this.steps = new Map()
-    for (const step of steps) {
-      this.steps.set(step.name, step)
-    }
+export class FlowEngine implements IFlowEngine {
+  constructor(private flow: FlowDefinition) {
+    //
   }
 
-  async nextStep(session: SessionData, extracted: ExtractorResult[]): Promise<StepResult> {
-    const step = this.steps.get(session.currentStep)
+  /**
+   * Определяет следующий шаг на основе текущей сессии и извлеченных данных
+   */
+  async nextStep(context: StepContext): Promise<Transition> {
+    // Определяем текущий шаг или используем точку входа
+    const currentStepName = context.session.currentStep || this.flow.entry
+    let step = this.flow.steps[currentStepName]
 
     if (!step) {
-      throw new Error(`Step ${session.currentStep} not found in flow`)
+      throw new Error(
+        `Step "${currentStepName}" not found in flow "${this.flow.id}". Available steps: ${Object.keys(this.flow.steps).join(", ")}`
+      )
     }
 
-    const result = await step.handle(session, extracted)
+    // Выполняем обработчик шага
+    const transition = await step.handler(context)
 
-    return {
-      reply: result.reply,
-      nextStep: result.nextStep,
-    }
+    return transition
   }
 }

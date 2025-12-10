@@ -1,45 +1,39 @@
-// import { ExtractorResult } from "../extractor/types"
-// import {SessionData} from "../session/types";
-
-// export type StepResult = {
-//   reply: string
-//   nextStep?: string
-// }
-//
-// export interface IStep {
-//   name: string
-//   handle(session: SessionData, extracted: ExtractorResult[]): Promise<StepResult>
-// }
-//
-// export interface IFlowEngine {
-//   nextStep(session: SessionData, extracted: ExtractorResult[]): Promise<StepResult>
-// }
-
-import { ExtractorResult } from "../extractor/types"
-import {SessionData} from "../session/types"
+import { SessionData } from "../session/types"
+import {ExtractorResult} from "../extractor/types";
 
 export type StepContext = {
   session: SessionData
   extracted: ExtractorResult[]
+  text: string
 }
 
 export type Transition = {
-  nextStep?: string
-  patch?: Record<string, unknown>
+  nextStep?: string,
   reply?: string
 }
 
-export interface StepHandler {
-  (ctx: StepContext): Promise<Transition>
-}
+export type StepHandler = (ctx: StepContext) => Promise<Transition>
 
 export type StepDefinition = {
   name: string
-  required?: string[]     // какие ключи должны быть в session.data
+  question?: string
   handler: StepHandler
 }
 
-export interface FlowDefinition {
-  entry: string
-  steps: Record<string, StepDefinition>
+/**
+ * Определение флоу - набор шагов и точка входа
+ */
+export type FlowDefinition = {
+  id: string // Уникальный идентификатор флоу
+  name: string // Человекочитаемое имя
+  entry: string // Название начального шага
+  steps: Record<string, StepDefinition> // Словарь шагов по имени
+  // stepOrder: string[] // Порядок шагов
+}
+
+export interface IFlowEngine {
+  /**
+   * Определяет следующий шаг на основе текущей сессии и извлеченных данных
+   */
+  nextStep(context: StepContext): Promise<Transition>
 }

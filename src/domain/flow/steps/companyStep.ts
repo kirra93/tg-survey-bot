@@ -1,20 +1,17 @@
-import { IStep, StepResult } from "../types"
-import { ExtractorResult } from "../../extractor/types"
-import { STEP_NAMES } from "../stepsEnum"
-import {SessionData} from "../../session/types";
+import {StepContext, StepDefinition, Transition} from "../types";
 
-export const companyStep: IStep = {
-  name: STEP_NAMES.COMPANY,
+export const companyStep: StepDefinition = {
+    name: "company",
+    handler: async (ctx: StepContext): Promise<Transition> => {
+        const companyItem = ctx.session.data["company"] || null
 
-  async handle(_session: SessionData, extracted: ExtractorResult[]): Promise<StepResult> {
-    const companyItem = extracted.find((i) => i.key === "company")
+        if (!companyItem || typeof companyItem.data !== "string") {
+            return { reply: "Чем занимается ваша компания?" }
+        }
 
-    if (!companyItem || typeof companyItem.data !== "string") {
-      return { reply: "Чем занимается ваша компания?" }
-    }
-
-    return {
-      reply: "Окей, записал) Флоу завершен.",
-    }
-  },
+        return {
+            reply: "Окей, записал) Флоу завершен.",
+            nextStep: "done",
+        }
+    },
 }

@@ -1,9 +1,9 @@
 import { Bot } from "grammy"
 import { createApp } from "../../app"
-import {appConfig} from "../../config/config";
+import { appConfig } from "../../config/config"
 
 export function createTelegramAdapter() {
-  const app = createApp();
+  const app = createApp()
 
   const bot = new Bot(appConfig.tgBotToken)
 
