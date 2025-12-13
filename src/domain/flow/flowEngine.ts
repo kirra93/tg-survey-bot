@@ -23,7 +23,7 @@ export class FlowEngine implements IFlowEngine {
     }
 
     // Выполняем обработчик шага
-    const transition = await step.handler(context)
+    let transition = await step(context)
 
     return transition
   }

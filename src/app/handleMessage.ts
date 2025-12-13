@@ -1,7 +1,7 @@
 import { IFlowEngine } from "../domain/flow"
 import { ISessionStore } from "../domain/session/types"
 import { IExtractDataProcessor } from "../domain/extractor/types"
-import { STEP_NAMES } from "../domain/flow/stepsEnum"
+import {STEP_NAMES} from "../domain/flow/flows/exampleFlow";
 
 const DEFAULT_STEP = STEP_NAMES.NAME
 

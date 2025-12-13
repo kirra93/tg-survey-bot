@@ -19,6 +19,7 @@ export function createApp() {
     new BirthdayExtractor(),
     new CompanyExtractor(),
     new AIExtractor(appConfig.openAIApiKey, appConfig.openRouterApiUrl, appConfig.openAIModel),
+    // add others
   ])
 
   const flowEngine = new FlowEngine(exampleFlow)

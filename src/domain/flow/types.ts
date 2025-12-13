@@ -14,11 +14,16 @@ export type Transition = {
 
 export type StepHandler = (ctx: StepContext) => Promise<Transition>
 
-export type StepDefinition = {
-  name: string
-  question?: string
-  handler: StepHandler
-}
+export type GetMessageFunction = (ctx: StepContext) => string
+
+// export type StepDefinition = {
+//   name: string
+//   question?: string
+//   handler: StepHandler
+//   // getMessage: GetMessageFunction
+// }
+
+export type StepDefinition = (ctx: StepContext) => Promise<Transition>
 
 /**
  * Определение флоу - набор шагов и точка входа
@@ -28,7 +33,6 @@ export type FlowDefinition = {
   name: string // Человекочитаемое имя
   entry: string // Название начального шага
   steps: Record<string, StepDefinition> // Словарь шагов по имени
-  // stepOrder: string[] // Порядок шагов
 }
 
 export interface IFlowEngine {
