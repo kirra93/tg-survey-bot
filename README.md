@@ -10,7 +10,7 @@
     ```shell
     cp .env.exxample .env
     ```
-    Fill BOT_TOKEN & OPENAI_API_KEY (openrouter key)
+    Fill BOT_TOKEN & OPENAI_API_KEY (openrouter key) or comment ai extractor in createApp()
 
 3. Start app
     * Prod
