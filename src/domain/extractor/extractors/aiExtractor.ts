@@ -2,7 +2,7 @@ import { IExtractor, ExtractorResult } from "../types"
 import axios, { AxiosError } from "axios"
 
 /**
- * Сгенерила нейронка :)
+ * Сгенерила нейронка + правки :)
  * AIExtractor – извлекает имена, дату рождения, компанию и т.п.
  * Можно легко расширять (описано в prompt).
  */

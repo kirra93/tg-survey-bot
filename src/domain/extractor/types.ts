@@ -1,6 +1,4 @@
 // Типы для извлеченных данных
-// export type ExtractedData = string | { day: number; month: number } | Record<string, unknown>
-
 export type ExtractorResult = {
   key: string
   data: any

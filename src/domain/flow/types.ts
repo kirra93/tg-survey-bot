@@ -3,7 +3,7 @@ import {ExtractorResult} from "../extractor/types";
 
 export type StepContext = {
   session: SessionData
-  extracted: ExtractorResult[]
+  extracted: ExtractorResult[] // данные уже находятся в сессии, скорее всего deprecated, но оставил, может пригодиться
   text: string
 }
 
@@ -11,17 +11,6 @@ export type Transition = {
   nextStep?: string,
   reply?: string
 }
-
-export type StepHandler = (ctx: StepContext) => Promise<Transition>
-
-export type GetMessageFunction = (ctx: StepContext) => string
-
-// export type StepDefinition = {
-//   name: string
-//   question?: string
-//   handler: StepHandler
-//   // getMessage: GetMessageFunction
-// }
 
 export type StepDefinition = (ctx: StepContext) => Promise<Transition>
 

@@ -27,23 +27,23 @@ export class HandleMessage {
       // 2. извлечь данные
       const extracted = await this.extractorProcessor.extract(text)
 
-      console.log("extracted", extracted)
+      // console.log("extracted", extracted)
 
       // 3. обновить данные
       for (const item of extracted) {
         session.data[item.key] = item
       }
 
-      console.log("session", session)
+      // console.log("session", session)
 
-      // 4. FlowEngine → определяет nextStep и reply
+      // 4. FlowEngine определяет nextStep и reply
       const transition = await this.flowEngine.nextStep({
         session,
         extracted,
         text
       })
 
-      console.log("transition", transition)
+      // console.log("transition", transition)
 
       // 5. Сохранить сессию
       await this.sessionRepo.save(userId, session)

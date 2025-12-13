@@ -11,7 +11,7 @@ import { appConfig } from "../config/config"
 import { FlowEngine, exampleFlow } from "../domain/flow"
 
 export function createApp() {
-  // 1. Init dependencies (DI)
+  // 1. Init dependencies
   const sessionRepo = new InMemSessionRepo()
 
   const extractorProcessor = new ExtractDataProcessor([
