@@ -31,7 +31,7 @@ export class HandleMessage {
 
       // 3. обновить данные
       for (const item of extracted) {
-        session.data[item.key] = item
+        session.data.set(item.key, item)
       }
 
       // console.log("session", session)
